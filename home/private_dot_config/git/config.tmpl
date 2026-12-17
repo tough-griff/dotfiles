@@ -27,6 +27,7 @@
   sync = "!gh repo sync"
   up = "pull --rebase --autostash" # this is basically what `git-up` did
   uncommit = "reset --soft HEAD^" # go back before last commit
+  worktree-branch-delete = "!: git branch ; sh \"$HOME/.config/git/worktree-branch-delete.sh\""
 {{- range $name, $cmd := .gitAliases }}
   {{ $name }} = {{ $cmd | quote }}
 {{- end }}

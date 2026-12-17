@@ -39,6 +39,7 @@ gitAliases:
   uc: uncommit
   w: worktree
   wa: worktree add
+  wbd: worktree-branch-delete
   wl: worktree list
   wp: worktree prune
   wr: worktree remove
