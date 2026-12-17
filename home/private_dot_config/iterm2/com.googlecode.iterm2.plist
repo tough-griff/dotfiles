@@ -3981,6 +3981,8 @@
 			<string>1</string>
 			<key>Show Mark Indicators</key>
 			<false/>
+			<key>Show Rich Tab Content</key>
+			<false/>
 			<key>Silence Bell</key>
 			<false/>
 			<key>Smart Cursor Color</key>
@@ -4185,6 +4187,8 @@
 	<real>0.25</real>
 	<key>TabStyleWithAutomaticOption</key>
 	<integer>5</integer>
+	<key>TabViewType</key>
+	<integer>0</integer>
 	<key>TabsHaveCloseButton</key>
 	<true/>
 	<key>ToolbeltTools</key>
