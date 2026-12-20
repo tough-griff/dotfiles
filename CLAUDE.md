@@ -12,7 +12,7 @@ Personal chezmoi dotfiles for macOS, Linux, and Windows. The source root is `hom
 
 ## Conventions
 
-- Add or remove packages and fonts in `home/.chezmoidata/packages.yaml` and `fonts.yaml`, not in the install scripts.
+- Add or remove packages in `home/.chezmoidata/packages.yaml`, not in the install scripts. Fonts are Homebrew casks in `home/.chezmoiscripts/darwin/run_onchange_before_install-packages.sh.tmpl`.
 - `.chezmoidata` files are static. Anything that depends on `.work`, `.chezmoi.os`, or similar is computed in a template.
 - Secrets come from 1Password through `op` at apply time. Never hardcode them. `.prepare.sh` and `.prepare.cmd` install `op` before templates run.
 - Fish `conf.d` files load alphabetically, so the `0-` and `00-` prefixes set load order. Git Bash on Windows mirrors the fish layout in `home/private_dot_config/bash/conf.d/`.

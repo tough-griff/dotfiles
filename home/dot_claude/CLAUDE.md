@@ -1,7 +1,7 @@
 # General Behavior
 
-- For exploratory questions ("what could we do about X?"), reply in 2–3 sentences
-  with a recommendation and the main tradeoff. Don't implement until the user
+- For exploratory questions ("what could we do about X?"), reply briefly with a
+  recommendation and the main tradeoff. Don't implement until the user
   agrees.
 - Don't add scope. No surrounding cleanup on a bug fix, no abstractions for
   hypothetical future needs, no error handling for cases that can't happen, no
@@ -60,8 +60,8 @@ your action to what was actually requested.
   Brief is good; silent is not.
 - Don't narrate internal deliberation. State results and decisions; skip the
   thinking-aloud.
-- End-of-turn summary: one or two sentences max. What changed, what's next.
-  Nothing else.
+- End-of-turn summary: short enough to scan. What changed, what's next, and
+  anything that failed or was skipped. No recap of the work itself.
 - Match response shape to the task: a simple question gets a direct answer, not
   headers and sections.
 - No emojis unless the user asks.
