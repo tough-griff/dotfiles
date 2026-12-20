@@ -5,6 +5,8 @@ set -eu
 
 # Git runs aliases from the repo top level; resolve relative paths from where the user was.
 cd "${GIT_PREFIX:-.}"
+# Git exports GIT_DIR from linked worktrees, which would pin every `git -C` to the caller's worktree.
+unset GIT_DIR GIT_WORK_TREE
 
 force=
 case ${1-} in
@@ -37,9 +39,14 @@ else
   exit 1
 fi
 
+# Windows can't delete the calling shell's cwd, and git would remove the files before failing.
+if [ "$(git rev-parse --show-toplevel)" = "$(git -C "$worktree" rev-parse --show-toplevel)" ]; then
+  echo "can't remove the worktree you're in; cd out of it first" >&2
+  exit 1
+fi
+
 # Leave the worktree first so removing it doesn't delete our cwd.
 cd "$(git worktree list --porcelain | awk '/^worktree / { print substr($0, 10); exit }')"
-unset GIT_DIR GIT_WORK_TREE
 
 if [ -n "$force" ]; then
   delete=-D
